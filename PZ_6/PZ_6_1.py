@@ -27,6 +27,14 @@ def print_special_order(a):
 
 
 #ввод размера списка
-n = int(input("Введи размер списка N: "))
+n = input("Введи размер списка N: ")
+while type(n) !=int:
+    try:
+        n = int(n)
+    except ValueError:
+        print("Неправильно ввели!")
+        n = input("Ввести ЦЕЛОЕ ЧИСЛО: ")
+while n <= 0:
+    n = int(input("Неправильно! Введите размер списка больше нуля: "))
 a = [random.randint(1, 100) for _ in range(n)]
 print_special_order(a)
