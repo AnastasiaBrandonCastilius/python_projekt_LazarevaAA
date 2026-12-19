@@ -1,35 +1,37 @@
 #Дан список A размера N и целое число K (1 < K < 4, K < N ). 
-#Осуществить циклический сдвиг элементов списка вправо на K позиций 
-#(при этом A1 перейдет в AK+1, A2 — в AK+2, ..., AN — в AK). 
+#Осуществить циклический сдвиг элементов списка вправо 
+#на K позиций (при этом A1 перейдет в AK+1, A2 — в AK+2, ..., AN — в AK). 
 #Допускается использовать вспомогательный список из 4 элементов.
- 
-def shift_right(a, k):
+
+import random
+
+def cyclic_shift_right(a, k):
     n = len(a)
-    k = k % n  #на случай, если k >= n
-    return a[-k:] + a[:-k] if k else a[:]
- 
-# Ввод данных
-n = input("Введите N: ")
-while type(n) !=int:
-    try:
-        n = int(n)
-    except ValueError:
-        print("Неправильно ввели!")
-        n = input("Ввести ЦЕЛОЕ ЧИСЛО ")
-a = []
-for i in range(n):
-    a.append(int(input(f"A[{i+1}] = ")))
- 
-k = input("Введите K (1 < K < 4): ")
-while type(k) !=int:
-    try:
-        k = int(k)
-    except ValueError:
-        print("Неправильно ввели!")
-        k = input("Ввести ЦЕЛОЕ ЧИСЛО ")
-while not (1 < k < 4 and k < n):
-    k = input("Некорректно. Введите K (1 < K < 4, K < N): ")
- 
-print("Исходный список:", a)
-result = shift_right(a, k)
-print(f"После сдвига вправо на {k}:", result)
+    temp = [0] * 4          #вспомогательный список из 4 элементов
+    #Сохраняем последние k элементов во вспомогательный список
+    for i in range(k):
+        temp[i] = a[n - k + i]
+    #Сдвигаем первые n-k элементов вправо на k позиций
+    for i in range(n - 1, k - 1, -1):
+        a[i] = a[i - k]
+    #Помещаем сохранённые элементы в начало списка
+    for i in range(k):
+        a[i] = temp[i]
+    return a
+
+#Ввод данных
+n = int(input("Введи размер списка N: "))
+k = int(input("Введи K (1 < K < 4, K < N): "))
+
+#Проверка корректности K
+if not (1 < k < 4 and k < n):
+    print("Ошибка: K должно быть 1 < K < 4 и K < N")
+    k = int(input("Пожалуйста введите значение заново: "))
+
+a = [random.randint(1, 100) for _ in range(n)]
+print("Исходный список A: ", a)
+print("K = ", k)
+
+cyclic_shift_right(a, k)
+print("Список после циклического сдвига вправо на ", k, " позиций: ")
+print(a)
