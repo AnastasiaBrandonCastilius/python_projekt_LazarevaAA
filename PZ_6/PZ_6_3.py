@@ -20,11 +20,23 @@ def cyclic_shift_right(a, k):
     return a
 
 #Ввод данных
-n = int(input("Введи размер списка N: "))
-k = int(input("Введи K (1 < K < 4, K < N): "))
+n = input("Введи размер списка N: ")
+while type(n) !=int:
+    try:
+        n = int(n)
+    except ValueError:
+        print("Неправильно ввели!")
+        n = input("Ввести ЦЕЛОЕ ЧИСЛО: ")
+k = input("Введи K (1 < K < 4, K < N): ")
+while type(k) !=int:
+    try:
+        k = int(k)
+    except ValueError:
+        print("Неправильно ввели!")
+        k = input("Ввести ЦЕЛОЕ ЧИСЛО: ")
 
 #Проверка корректности K
-if not (1 < k < 4 and k < n):
+while not (1 < k < 4 and k < n):
     print("Ошибка: K должно быть 1 < K < 4 и K < N")
     k = int(input("Пожалуйста введите значение заново: "))
 
