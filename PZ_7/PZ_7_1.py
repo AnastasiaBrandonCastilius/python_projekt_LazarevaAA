@@ -11,7 +11,9 @@ def to_lower_latin(s):
     return ''.join(result)
 
 #ввод строки
-source = input("Введи строку: ")
+source = input("Введите строку из латинских букв: ")
+while 'а' <= source <= 'я' or 'А' <= source <= 'Я':
+    source = input("Введите строку на латинском: ")
 
 print("Исходная строка: ", source)
 print("Преобразованная строка: ", to_lower_latin(source))
